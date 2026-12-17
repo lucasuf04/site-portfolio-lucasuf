@@ -47,6 +47,7 @@ import discordThumbV from "@/assets/discord-thumb-v.jpg";
 import googledriveThumbH from "@/assets/googledrive-thumb-h.jpg";
 import googledriveThumbV from "@/assets/googledrive-thumb-v.jpg";
 import organizzeThumbH from "@/assets/organizze-thumb-h.jpg";
+import ummenseThumbV from "@/assets/ummense-thumb-v.jpg";
 import socialDraJuliana from "@/assets/social-dra-juliana.jpg";
 import socialBuffetMunger from "@/assets/social-buffet-munger.jpg";
 import socialChris74 from "@/assets/social-chris-74.jpg";
@@ -150,6 +151,18 @@ export interface VideoVariant {
 }
 
 export const SAAS_EXAMPLES: VideoVariant[] = [
+  {
+    id: "ummense",
+    shortLabel: "Ummense",
+    title: "Ummense — Gestão de Projetos & UI Motion",
+    subtitle: "SaaS Commercial 9:16",
+    description:
+      "Comercial vertical para a Ummense, sistema de gestão de projetos. Painel, prazos e automações explicados em 30 segundos com telas em perspectiva 3D, tipografia animada e transições rápidas, pensado para Reels e anúncios.",
+    verticalVideo: "/videos/ummense-vertical.mp4",
+    verticalThumb: ummenseThumbV,
+    tools: ["After Effects", "Premiere Pro"],
+    metric: "Comercial SaaS em 9:16",
+  },
   {
     id: "organizze",
     shortLabel: "Organizze",
@@ -389,7 +402,7 @@ const PROJECTS: ProjectItem[] = [
     description:
       "Vídeos modernos focados em demonstrar produtos digitais, aplicativos e plataformas SaaS com máxima clareza. Motion graphics de interface (UI/UX), animação de telas, transições fluidas e destaques visuais de funcionalidades voltados para onboarding e conversão.",
     tools: ["Premiere Pro", "Remotion"],
-    metric: "5 Exemplos de Apps & SaaS",
+    metric: "6 Exemplos de Apps & SaaS",
     images: [organizzeThumbH],
     videoUrl: "/videos/organizze-horizontal.mp4",
     carouselItems: SAAS_EXAMPLES,
@@ -516,6 +529,7 @@ const SHOWCASE_ROWS: ShowcaseRef[][] = [
     { projectId: "demo-apps-saas", variantId: "xp", aspect: "horizontal", tag: "01 • Apps & SaaS" },
     { projectId: "edicao-redes-sociais", variantId: "ravensbury", aspect: "vertical", tag: "02 • Redes Sociais" },
     { projectId: "demo-apps-saas", variantId: "organizze", aspect: "horizontal", tag: "01 • Apps & SaaS" },
+    { projectId: "demo-apps-saas", variantId: "ummense", aspect: "vertical", tag: "01 • Apps & SaaS" },
     { projectId: "edicao-youtube-podcasts", variantId: "vsl-itte", aspect: "horizontal", tag: "04 • YouTube & Podcasts" },
     { projectId: "motion-design-profissional", imageSrc: motionDemoShadow, tag: "03 • Motion Design" },
     { projectId: "edicao-youtube-podcasts", variantId: "kaizen-vsl", aspect: "horizontal", tag: "04 • YouTube & Podcasts" },
