@@ -549,16 +549,22 @@ const PROJECTS: ProjectItem[] = [
   },
 ];
 
-/** Capas sem texto em português, usadas só na versão em inglês. */
-const THUMBS_EN: Record<string, Pick<VideoVariant, "horizontalThumb" | "verticalThumb">> = {
-  "superlight-3d": { horizontalThumb: adsSuperlightThumbEn },
-  "openbot-3d": { verticalThumb: adsOpenbotThumbEn },
-  "nomad-3d": { horizontalThumb: adsNomadThumbEn },
-  "gmgn-3d": { verticalThumb: adsGmgnThumbEn },
+/** Vídeos e capas sem texto em português, usados só na versão em inglês. */
+const MEDIA_EN: Record<
+  string,
+  Pick<VideoVariant, "horizontalVideo" | "verticalVideo" | "horizontalThumb" | "verticalThumb">
+> = {
+  "superlight-3d": {
+    horizontalVideo: "/videos/3d-superlight-en.mp4",
+    horizontalThumb: adsSuperlightThumbEn,
+  },
+  "openbot-3d": { verticalVideo: "/videos/3d-openbot-en.mp4", verticalThumb: adsOpenbotThumbEn },
+  "nomad-3d": { horizontalVideo: "/videos/3d-nomad-en.mp4", horizontalThumb: adsNomadThumbEn },
+  "gmgn-3d": { verticalVideo: "/videos/3d-gmgn-en.mp4", verticalThumb: adsGmgnThumbEn },
   ummense: { verticalThumb: ummenseThumbVEn },
 };
 
-const PROJECTS_BY_LANG: Record<Lang, ProjectItem[]> = {
+export const PROJECTS_BY_LANG: Record<Lang, ProjectItem[]> = {
   pt: PROJECTS,
   en: PROJECTS.map((p) => ({
     ...p,
@@ -566,7 +572,7 @@ const PROJECTS_BY_LANG: Record<Lang, ProjectItem[]> = {
     carouselItems: p.carouselItems?.map((v) => ({
       ...v,
       ...VARIANTS_EN[v.id],
-      ...THUMBS_EN[v.id],
+      ...MEDIA_EN[v.id],
     })),
   })),
 };

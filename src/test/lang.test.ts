@@ -7,6 +7,7 @@ import {
   ADS_3D_EXAMPLES,
   ESCALA_EXAMPLES,
   PORTFOLIO_CONFIG,
+  PROJECTS_BY_LANG,
   SAAS_EXAMPLES,
   SOCIAL_EXAMPLES,
   YOUTUBE_EXAMPLES,
@@ -59,6 +60,19 @@ describe("Own projects", () => {
     expect(en.VARIANTS_EN["gmgn-3d"]?.description).toContain(
       "Illustrative simulation, not financial advice",
     );
+  });
+});
+
+describe("3D commercials", () => {
+  const videos = (lang: "pt" | "en") =>
+    PROJECTS_BY_LANG[lang]
+      .find((p) => p.id === "comerciais-3d")
+      ?.carouselItems?.map((v) => v.horizontalVideo ?? v.verticalVideo);
+
+  it("uses the video of each language", () => {
+    const names = ["superlight", "openbot", "nomad", "gmgn"];
+    expect(videos("pt")).toEqual(names.map((n) => `/videos/3d-${n}.mp4`));
+    expect(videos("en")).toEqual(names.map((n) => `/videos/3d-${n}-en.mp4`));
   });
 });
 
