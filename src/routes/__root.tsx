@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -11,6 +12,8 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import { resolveLang } from "../i18n/lang";
+import { UI } from "../i18n/ui";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -74,17 +77,18 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
+  beforeLoad: ({ location }) => ({ lang: resolveLang(location.searchStr) }),
+  head: ({ match }) => ({
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
     // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lucas — Editor de Vídeo e Motion Designer" },
-      { name: "description", content: "Portfólio de edição de vídeo e motion design para redes sociais, YouTube, marcas e SaaS." },
-      { property: "og:title", content: "Lucas — Editor de Vídeo e Motion Designer" },
-      { property: "og:description", content: "Portfólio de edição de vídeo e motion design para redes sociais, YouTube, marcas e SaaS." },
+      { title: UI[match.context.lang ?? "en"].metaTitle },
+      { name: "description", content: UI[match.context.lang ?? "en"].metaDescription },
+      { property: "og:title", content: UI[match.context.lang ?? "en"].metaTitle },
+      { property: "og:description", content: UI[match.context.lang ?? "en"].ogDescription },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -111,8 +115,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const lang = useRouterState({ select: (s) => s.matches[0]?.context.lang ?? "en" });
   return (
-    <html lang="pt-BR">
+    <html lang={UI[lang].htmlLang}>
       <head>
         <HeadContent />
       </head>

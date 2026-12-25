@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useRouter } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -17,6 +17,16 @@ import {
   Monitor,
   Smartphone,
 } from "lucide-react";
+
+import {
+  FAQS_EN,
+  PROJECTS_EN,
+  SERVICES_EN,
+  SHOWCASE_TAGS_EN,
+  VARIANTS_EN,
+} from "@/i18n/en-content";
+import { saveLang, type Lang } from "@/i18n/lang";
+import { UI } from "@/i18n/ui";
 
 import avatarHead from "@/assets/avatar-head.png";
 import iconMoon from "@/assets/icon-moon.png";
@@ -62,27 +72,38 @@ import motionDemoCrt from "@/assets/motion-demo-crt.jpg";
 import motionDemoUi from "@/assets/motion-demo-ui.jpg";
 import motionDemoShadow from "@/assets/motion-demo-shadow.jpg";
 
+const SITE_URL = "https://portfoliolucasuf.vercel.app/";
+
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Lucas — Editor de Vídeo e Motion Designer" },
-      {
-        name: "description",
-        content:
-          "Portfólio de edição de vídeo e motion design: vídeos para redes sociais, YouTube, motion graphics e demonstrações de apps e SaaS.",
-      },
-      { property: "og:title", content: "Lucas — Editor de Vídeo e Motion Designer" },
-      {
-        property: "og:description",
-        content:
-          "Vídeos dinâmicos, modernos e visualmente impactantes para Instagram, YouTube, marcas e SaaS.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: ({ match }) => {
+    const t = UI[match.context.lang];
+    return {
+      meta: [
+        { title: t.metaTitle },
+        { name: "description", content: t.metaDescription },
+        { property: "og:title", content: t.metaTitle },
+        { property: "og:description", content: t.ogDescription },
+        { property: "og:type", content: "website" },
+        { property: "og:locale", content: t.ogLocale },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+      links: [
+        { rel: "alternate", hrefLang: "en", href: `${SITE_URL}?lang=en` },
+        { rel: "alternate", hrefLang: "pt-BR", href: `${SITE_URL}?lang=pt` },
+        { rel: "alternate", hrefLang: "x-default", href: SITE_URL },
+      ],
+    };
+  },
   component: Index,
 });
+
+function useLang(): Lang {
+  return Route.useRouteContext({ select: (c) => c.lang });
+}
+
+function useT() {
+  return UI[useLang()];
+}
 
 /* ==========================================================================
    CONFIGURAÇÕES PESSOAIS (Edite facilmente com os seus dados reais)
@@ -97,19 +118,7 @@ export const PORTFOLIO_CONFIG = {
   instagramUrl: "https://instagram.com/lucasuf_editor",
 };
 
-const NAV = [
-  { label: "Sobre", href: "#about" },
-  { label: "Serviços", href: "#services" },
-  { label: "Projetos", href: "#projects" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Contato", href: "#contact" },
-];
-
-const ABOUT_TEXT =
-  "Sou editor de vídeo e motion designer, atuando há aproximadamente 3 anos na criação de conteúdos audiovisuais. Meu trabalho é focado em vídeos para mídias sociais, como Instagram, YouTube e outras plataformas digitais, além do desenvolvimento de motions profissionais e vídeos com o intuito de demonstrar funções de apps e SaaS. Busco transformar ideias em conteúdos dinâmicos, modernos e visualmente impactantes, combinando edição estratégica, animações, efeitos e técnicas de motion design para criar vídeos que prendam a atenção e transmitam mensagens com qualidade.";
-
-const TOOLS_TEXT =
-  "Trabalho com as principais ferramentas do mercado — Adobe Premiere Pro, After Effects e Remotion — para desenvolver projetos criativos, dinâmicos e de alto nível.";
+const NAV = ["about", "services", "projects", "faq", "contact"] as const;
 
 const TOOLS = ["Premiere Pro", "After Effects", "Remotion"];
 
@@ -464,6 +473,15 @@ const PROJECTS: ProjectItem[] = [
   },
 ];
 
+const PROJECTS_BY_LANG: Record<Lang, ProjectItem[]> = {
+  pt: PROJECTS,
+  en: PROJECTS.map((p) => ({
+    ...p,
+    ...PROJECTS_EN[p.id],
+    carouselItems: p.carouselItems?.map((v) => ({ ...v, ...VARIANTS_EN[v.id] })),
+  })),
+};
+
 function buildVariantProject(
   project: ProjectItem,
   variant: VideoVariant,
@@ -561,25 +579,15 @@ const FAQS = [
   },
 ];
 
-function getWhatsAppUrl(customText?: string) {
-  const text =
-    customText ||
-    `Olá Lucas! Acessei seu portfólio profissional e gostaria de conversar sobre um projeto de edição de vídeo.`;
+function getWhatsAppUrl(text: string) {
   return `https://wa.me/${PORTFOLIO_CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
 }
 
-function ContactButton({
-  className = "",
-  label = "FALE COMIGO",
-  customText,
-}: {
-  className?: string;
-  label?: string;
-  customText?: string;
-}) {
+function ContactButton({ className = "", label }: { className?: string; label: string }) {
+  const t = useT();
   return (
     <a
-      href={getWhatsAppUrl(customText)}
+      href={getWhatsAppUrl(t.whatsappDefault)}
       target="_blank"
       rel="noopener noreferrer"
       className={`btn-cta inline-flex items-center justify-center gap-2 rounded-full px-8 py-3 text-xs font-semibold uppercase tracking-[0.15em] transition-transform hover:scale-105 sm:text-sm ${className}`}
@@ -587,6 +595,51 @@ function ContactButton({
       <MessageCircle className="h-4 w-4 shrink-0" />
       <span>{label}</span>
     </a>
+  );
+}
+
+const LANG_OPTIONS = [
+  { lang: "en", short: "EN", label: "English", htmlLang: "en" },
+  { lang: "pt", short: "PT", label: "Português", htmlLang: "pt-BR" },
+] as const;
+
+/** Seletor EN/PT. No celular mostra só o outro idioma, para caber no menu. */
+function LangSwitch() {
+  const current = useLang();
+  const t = useT();
+  const router = useRouter();
+
+  const choose = async (e: React.MouseEvent, lang: Lang) => {
+    e.preventDefault();
+    saveLang(lang);
+    // Tira um ?lang= do endereço, senão ele venceria a escolha.
+    const url = new URL(window.location.href);
+    if (url.searchParams.has("lang")) {
+      url.searchParams.delete("lang");
+      router.history.replace(url.pathname + url.search + url.hash);
+    }
+    await router.invalidate();
+  };
+
+  return (
+    <div role="group" aria-label={t.langGroup} className="flex items-center sm:gap-1">
+      {LANG_OPTIONS.map((o) => (
+        <a
+          key={o.lang}
+          href={`/?lang=${o.lang}`}
+          hrefLang={o.htmlLang}
+          lang={o.htmlLang}
+          aria-label={`${o.short}, ${o.label}`}
+          aria-current={o.lang === current ? "true" : undefined}
+          onClick={(e) => choose(e, o.lang)}
+          className={`-my-3 px-1 py-3 transition-opacity hover:opacity-100 ${
+            o.lang === current ? "hidden sm:block" : "opacity-60"
+          }`}
+        >
+          {o.short}
+        </a>
+      ))}
+    </div>
   );
 }
 
@@ -645,26 +698,28 @@ function useCursorFollow() {
 
 function Hero() {
   const headRef = useCursorFollow();
+  const t = useT();
 
   return (
     <section className="relative flex flex-col overflow-hidden px-4 pt-6 sm:min-h-svh sm:px-10">
       <nav className="relative z-20 flex items-center justify-between text-xs font-semibold uppercase tracking-wider sm:text-base md:px-12">
-        {NAV.map((n) => (
-          <a key={n.label} href={n.href} className="transition-opacity hover:opacity-70">
-            {n.label}
+        {NAV.map((id) => (
+          <a key={id} href={`#${id}`} className="transition-opacity hover:opacity-70">
+            {t.nav[id]}
           </a>
         ))}
+        <LangSwitch />
       </nav>
 
       <h1 className="font-display-black text-chrome relative z-0 mt-6 text-center text-[12.6vw] whitespace-nowrap sm:mt-4">
-        Olá, sou Lucas
+        {t.heroTitle}
       </h1>
 
       <div className="pointer-events-none relative z-10 -mt-[4vw] flex justify-center sm:absolute sm:inset-x-0 sm:top-[10vw] sm:mt-0">
         <div ref={headRef} className="will-change-transform">
           <img
             src={avatarHead}
-            alt="Avatar do Lucas"
+            alt={t.avatarAlt}
             width={766}
             height={900}
             className="animate-rise-in w-[72vw] max-w-[520px] drop-shadow-[0_30px_40px_oklch(0_0_0/0.6)] sm:w-[36vw]"
@@ -674,16 +729,16 @@ function Hero() {
 
       <div className="relative z-20 mt-6 flex flex-col items-start justify-between gap-6 pb-8 sm:mt-auto sm:flex-row sm:items-end">
         <p className="max-w-[20rem] text-sm uppercase leading-snug sm:text-base">
-          Editor de vídeo e motion designer criando conteúdos dinâmicos que prendem a atenção e convertem
+          {t.heroText}
         </p>
-        <ContactButton label="FALE NO WHATSAPP" />
+        <ContactButton label={t.heroCta} />
       </div>
     </section>
   );
 }
 
-function resolveShowcaseTile(ref: ShowcaseRef) {
-  const project = PROJECTS.find((p) => p.id === ref.projectId);
+function resolveShowcaseTile(ref: ShowcaseRef, lang: Lang) {
+  const project = PROJECTS_BY_LANG[lang].find((p) => p.id === ref.projectId);
   if (!project) return null;
   const variant = ref.variantId
     ? project.carouselItems?.find((v) => v.id === ref.variantId)
@@ -692,17 +747,19 @@ function resolveShowcaseTile(ref: ShowcaseRef) {
   const src = ref.imageSrc ?? baseTarget.images[0];
   if (!src) return null;
   const target = ref.imageSrc ? { ...baseTarget, images: [ref.imageSrc] } : baseTarget;
-  return { src, alt: target.name, tag: ref.tag, target };
+  const tag = lang === "en" ? (SHOWCASE_TAGS_EN[ref.tag] ?? ref.tag) : ref.tag;
+  return { src, alt: target.name, tag, target };
 }
 
 function Showcase({ onSelectProject }: { onSelectProject: (proj: ProjectItem) => void }) {
   const anims = ["animate-marquee-left", "animate-marquee-right"] as const;
+  const lang = useLang();
 
   return (
-    <section aria-label="Trabalhos em destaque" className="space-y-4 overflow-hidden py-10">
+    <section aria-label={UI[lang].showcaseLabel} className="space-y-4 overflow-hidden py-10">
       {SHOWCASE_ROWS.map((refs, rowIdx) => {
         const tiles = refs
-          .map(resolveShowcaseTile)
+          .map((ref) => resolveShowcaseTile(ref, lang))
           .filter((tile): tile is NonNullable<typeof tile> => Boolean(tile));
 
         return (
@@ -745,6 +802,7 @@ function Showcase({ onSelectProject }: { onSelectProject: (proj: ProjectItem) =>
 function About() {
   const ref = useRef<HTMLParagraphElement>(null);
   const [progress, setProgress] = useState(0);
+  const t = useT();
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -775,7 +833,7 @@ function About() {
     };
   }, []);
 
-  const words = ABOUT_TEXT.split(" ");
+  const words = t.aboutText.split(" ");
   const lit = Math.round(progress * words.length);
 
   return (
@@ -786,8 +844,8 @@ function About() {
       <img src={iconCursor} alt="" loading="lazy" width={816} height={816} className="animate-float absolute bottom-10 right-[8%] w-20 [animation-delay:-1s] sm:w-36" />
 
       <div className="relative mx-auto flex max-w-3xl flex-col items-center text-center">
-        <h2 className="font-display-black text-chrome text-[15vw] whitespace-nowrap sm:text-[9rem]">Sobre mim</h2>
-        <p ref={ref} className="mt-12 max-w-2xl text-lg font-semibold leading-relaxed sm:text-2xl" aria-label={ABOUT_TEXT}>
+        <h2 className="font-display-black text-chrome text-[15vw] whitespace-nowrap sm:text-[9rem]">{t.aboutTitle}</h2>
+        <p ref={ref} className="mt-12 max-w-2xl text-lg font-semibold leading-relaxed sm:text-2xl" aria-label={t.aboutText}>
           {words.map((w, i) => (
             <span
               key={i}
@@ -798,29 +856,32 @@ function About() {
             </span>
           ))}
         </p>
-        <p className="mt-10 max-w-xl text-base text-muted-foreground sm:text-lg">{TOOLS_TEXT}</p>
+        <p className="mt-10 max-w-xl text-base text-muted-foreground sm:text-lg">{t.toolsText}</p>
         <ul className="mt-6 flex flex-wrap justify-center gap-3">
-          {TOOLS.map((t) => (
+          {TOOLS.map((tool) => (
             <li
-              key={t}
+              key={tool}
               className="rounded-full border border-outline px-4 py-2 text-xs font-semibold uppercase tracking-[0.15em] sm:text-sm"
             >
-              {t}
+              {tool}
             </li>
           ))}
         </ul>
-        <ContactButton className="mt-14" label="INICIAR UM PROJETO" />
+        <ContactButton className="mt-14" label={t.aboutCta} />
       </div>
     </section>
   );
 }
 
 function Services() {
+  const lang = useLang();
+  const services = lang === "en" ? SERVICES_EN : SERVICES;
+
   return (
     <section id="services" className="relative z-10 rounded-[2.5rem] bg-surface px-6 py-20 text-surface-foreground sm:rounded-[3.5rem] sm:py-28">
-      <h2 className="font-display-black text-center text-[16vw] sm:text-[9rem]">Serviços</h2>
+      <h2 className="font-display-black text-center text-[16vw] sm:text-[9rem]">{UI[lang].servicesTitle}</h2>
       <ol className="mx-auto mt-16 max-w-5xl">
-        {SERVICES.map((s, i) => (
+        {services.map((s, i) => (
           <li
             key={s.title}
             className="flex items-start gap-6 border-b border-surface-border py-10 last:border-b-0 sm:gap-12"
@@ -851,6 +912,7 @@ function ProjectCard({
   onSelectProject: (proj: ProjectItem) => void;
   topOffset: string;
 }) {
+  const t = useT();
   const [activeIdx, setActiveIdx] = useState(0);
   const [aspect, setAspect] = useState<"horizontal" | "vertical">(project.aspect || "horizontal");
 
@@ -923,7 +985,7 @@ function ProjectCard({
       <img
         key={`${project.id}-${effectiveAspect}-${activeIdx}`}
         src={currentThumb}
-        alt={`${project.name} — prévia ${activeIdx + 1}`}
+        alt={t.previewAlt(project.name, activeIdx + 1)}
         loading="lazy"
         className="h-full w-full object-cover transition-transform duration-500 group-hover/thumb:scale-105"
       />
@@ -997,7 +1059,7 @@ function ProjectCard({
           <button
             type="button"
             onClick={handlePrev}
-            aria-label="Vídeo anterior"
+            aria-label={t.prevVideo}
             className={`${navBtnClass} ${
               effectiveAspect === "horizontal" ? "absolute left-3 sm:-left-5" : ""
             }`}
@@ -1012,7 +1074,7 @@ function ProjectCard({
           <button
             type="button"
             onClick={handleNext}
-            aria-label="Próximo vídeo"
+            aria-label={t.nextVideo}
             className={`${navBtnClass} ${
               effectiveAspect === "horizontal" ? "absolute right-3 sm:-right-5" : ""
             }`}
@@ -1029,7 +1091,7 @@ function ProjectCard({
               key={dotIdx}
               type="button"
               onClick={() => setActiveIdx(dotIdx)}
-              aria-label={`Ir para vídeo ${dotIdx + 1}`}
+              aria-label={t.goToVideo(dotIdx + 1)}
               className={`h-1.5 rounded-full transition-all cursor-pointer ${
                 activeIdx === dotIdx
                   ? "w-6 bg-foreground"
@@ -1046,24 +1108,23 @@ function ProjectCard({
 function Projects({ onSelectProject }: { onSelectProject: (proj: ProjectItem) => void }) {
   const [activeTab, setActiveTab] = useState<string>("all");
 
-  const categories = [
-    { id: "all", label: "Todos os Projetos" },
-    { id: "saas", label: "01. Apps & SaaS" },
-    { id: "social", label: "02. Redes Sociais" },
-    { id: "motion", label: "03. Motion Design" },
-    { id: "youtube", label: "04. YouTube & Podcasts" },
-    { id: "escala", label: "05. Edições básicas para redes" },
-  ];
+  const lang = useLang();
+  const t = UI[lang];
+  const projects = PROJECTS_BY_LANG[lang];
+
+  const categories = (["all", "saas", "social", "motion", "youtube", "escala"] as const).map(
+    (id) => ({ id, label: t.categories[id] }),
+  );
 
   const filteredProjects =
-    activeTab === "all" ? PROJECTS : PROJECTS.filter((p) => p.category === activeTab);
+    activeTab === "all" ? projects : projects.filter((p) => p.category === activeTab);
 
   return (
     <section id="projects" className="-mt-16 bg-background px-4 pb-24 pt-36 sm:px-10">
       <div className="text-center">
-        <h2 className="font-display-black text-chrome text-[16vw] sm:text-[9rem]">Projetos</h2>
+        <h2 className="font-display-black text-chrome text-[16vw] sm:text-[9rem]">{t.projectsTitle}</h2>
         <p className="mx-auto mt-4 max-w-xl text-sm text-muted-foreground sm:text-base">
-          Exemplos práticos e reais dos 5 serviços prestados, com ferramentas utilizadas e prévias em vídeo.
+          {t.projectsText}
         </p>
 
         {/* Filtros de Categoria */}
@@ -1089,7 +1150,7 @@ function Projects({ onSelectProject }: { onSelectProject: (proj: ProjectItem) =>
           <ProjectCard
             key={p.id}
             project={p}
-            orderNumber={String(PROJECTS.indexOf(p) + 1).padStart(2, "0")}
+            orderNumber={String(projects.indexOf(p) + 1).padStart(2, "0")}
             onSelectProject={onSelectProject}
             topOffset={`${5 + (i % 6) * 1.5}rem`}
           />
@@ -1101,6 +1162,9 @@ function Projects({ onSelectProject }: { onSelectProject: (proj: ProjectItem) =>
 
 function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const lang = useLang();
+  const t = UI[lang];
+  const faqs = lang === "en" ? FAQS_EN : FAQS;
 
   const toggle = (i: number) => {
     setOpenIndex(openIndex === i ? null : i);
@@ -1110,14 +1174,14 @@ function FAQ() {
     <section id="faq" className="bg-background px-4 py-24 sm:px-10">
       <div className="mx-auto max-w-4xl">
         <h2 className="font-display-black text-chrome text-center text-[13vw] sm:text-[7rem]">
-          Dúvidas
+          {t.faqTitle}
         </h2>
         <p className="mx-auto mt-4 max-w-lg text-center text-sm text-muted-foreground sm:text-base">
-          Perguntas comuns sobre prazos, envio de arquivos, pacotes e processo de trabalho.
+          {t.faqText}
         </p>
 
         <div className="mt-12 space-y-4">
-          {FAQS.map((faq, i) => {
+          {faqs.map((faq, i) => {
             const isOpen = openIndex === i;
             return (
               <div
@@ -1154,29 +1218,31 @@ function FAQ() {
 }
 
 function Contact() {
+  const lang = useLang();
+  const t = UI[lang];
+
   return (
     <footer id="contact" className="flex flex-col items-center px-6 pb-16 pt-16 text-center">
       <h2
         className="font-display-black text-chrome text-[14vw] sm:text-[8rem]"
         style={{ letterSpacing: "0em" }}
       >
-        Vamos conversar
+        {t.contactTitle}
       </h2>
       <p className="mt-6 max-w-xl text-base text-muted-foreground sm:text-xl leading-relaxed">
-        Tem um projeto em mente ou precisa de edição constante para seus canais?
-        Me chame e vamos transformar sua visão em vídeos com alto impacto e retenção.
+        {t.contactText}
       </p>
 
       {/* Botão de Ação Direta */}
       <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
         <a
-          href={getWhatsAppUrl("Olá Lucas! Gostaria de um orçamento para um projeto de edição de vídeo.")}
+          href={getWhatsAppUrl(t.whatsappQuote)}
           target="_blank"
           rel="noopener noreferrer"
           className="btn-cta inline-flex items-center justify-center gap-3 rounded-full px-10 py-4 text-sm font-semibold uppercase tracking-[0.15em] transition-transform hover:scale-105"
         >
           <MessageCircle className="h-5 w-5" />
-          <span>Falar no WhatsApp</span>
+          <span>{t.contactCta}</span>
         </a>
       </div>
 
@@ -1192,19 +1258,22 @@ function Contact() {
         >
           <Instagram className="h-5 w-5" />
         </a>
-        <a
-          href={`mailto:${PORTFOLIO_CONFIG.email}`}
-          aria-label={`Enviar email para ${PORTFOLIO_CONFIG.email}`}
-          title={PORTFOLIO_CONFIG.email}
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-outline/30 text-muted-foreground transition-all hover:scale-110 hover:border-foreground hover:text-foreground"
-        >
-          <Mail className="h-5 w-5" />
-        </a>
+        {/* O e-mail não aparece na versão em inglês (pedido do Lucas). */}
+        {lang === "pt" && (
+          <a
+            href={`mailto:${PORTFOLIO_CONFIG.email}`}
+            aria-label={`Enviar email para ${PORTFOLIO_CONFIG.email}`}
+            title={PORTFOLIO_CONFIG.email}
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-outline/30 text-muted-foreground transition-all hover:scale-110 hover:border-foreground hover:text-foreground"
+          >
+            <Mail className="h-5 w-5" />
+          </a>
+        )}
       </div>
 
       <div className="mt-16 flex flex-col items-center gap-2 border-t border-outline/10 pt-8 text-xs uppercase tracking-widest text-muted-foreground">
-        <p>© {new Date().getFullYear()} {PORTFOLIO_CONFIG.name} — Todos os direitos reservados.</p>
-        <p className="text-[11px] text-muted-foreground/60">Edição de Vídeo • Motion Design</p>
+        <p>{t.rights(new Date().getFullYear(), PORTFOLIO_CONFIG.name)}</p>
+        <p className="text-[11px] text-muted-foreground/60">{t.footerRole}</p>
       </div>
     </footer>
   );
@@ -1218,6 +1287,7 @@ function VideoModal({
   project: ProjectItem | null;
   onClose: () => void;
 }) {
+  const t = useT();
   const [modalAspect, setModalAspect] = useState<"horizontal" | "vertical">(
     project?.aspect || "horizontal"
   );
@@ -1264,7 +1334,7 @@ function VideoModal({
         <button
           onClick={onClose}
           type="button"
-          aria-label="Fechar modal"
+          aria-label={t.closeModal}
           className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center rounded-full border border-outline/40 bg-background/80 text-foreground transition-transform hover:scale-110 cursor-pointer"
         >
           <X className="h-5 w-5" />
@@ -1289,7 +1359,7 @@ function VideoModal({
           {hasBothFormats && (
             <div className="mt-4 flex items-center gap-2">
               <span className="text-xs uppercase tracking-wider text-muted-foreground font-semibold">
-                Alternar Formato:
+                {t.switchFormat}
               </span>
               <div className="inline-flex rounded-full border border-outline/30 bg-background p-1">
                 <button
@@ -1358,7 +1428,7 @@ function VideoModal({
                 <Play className="h-8 w-8 fill-white pl-1 text-white" />
               </div>
               <p className="relative z-10 mt-4 text-sm text-muted-foreground">
-                Vídeo de demonstração em alta definição
+                {t.videoFallback}
               </p>
             </div>
           )}
@@ -1367,19 +1437,19 @@ function VideoModal({
         {/* Detalhes do Projeto */}
         <div className="mt-6">
           <h4 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-            Sobre o Projeto & Estratégia de Edição
+            {t.modalAbout}
           </h4>
           <p className="mt-2 text-sm leading-relaxed text-foreground sm:text-base">
             {project.description}
           </p>
 
           <div className="mt-6 flex flex-wrap gap-2">
-            {project.tools.map((t) => (
+            {project.tools.map((tool) => (
               <span
-                key={t}
+                key={tool}
                 className="rounded-full border border-outline/40 bg-background px-3 py-1 text-xs font-semibold text-muted-foreground"
               >
-                {t}
+                {tool}
               </span>
             ))}
           </div>
@@ -1387,16 +1457,16 @@ function VideoModal({
           {/* CTA para WhatsApp */}
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-outline/10 pt-6">
             <p className="text-xs text-muted-foreground text-center sm:text-left">
-              Gostou desse resultado? Podemos aplicar o mesmo padrão aos seus vídeos.
+              {t.modalText}
             </p>
             <a
-              href={getWhatsAppUrl(`Olá Lucas! Gostei muito do projeto "${project.name}" e gostaria de fazer algo parecido.`)}
+              href={getWhatsAppUrl(t.whatsappSimilar(project.name))}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-cta inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] transition-transform hover:scale-105 shrink-0"
             >
               <MessageCircle className="h-4 w-4" />
-              <span>Solicitar Vídeo Semelhante</span>
+              <span>{t.modalCta}</span>
             </a>
           </div>
         </div>
