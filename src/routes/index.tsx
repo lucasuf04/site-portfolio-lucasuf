@@ -1362,6 +1362,19 @@ function Contact() {
   );
 }
 
+// A closed <video> keeps its download open and can stall the next one, so drop its source.
+function releaseVideoOnClose(video: HTMLVideoElement | null) {
+  if (!video) return;
+  return () => {
+    setTimeout(() => {
+      if (video.isConnected) return;
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+    });
+  };
+}
+
 /** Modal com Player de Vídeo e Detalhes do Projeto */
 function VideoModal({
   project,
@@ -1481,6 +1494,7 @@ function VideoModal({
               <div className={`relative w-full ${isVertical ? "max-w-xs sm:max-w-sm mx-auto" : "aspect-video"}`}>
                 <video
                   key={`${currentVideoUrl}-${modalAspect}`}
+                  ref={releaseVideoOnClose}
                   src={currentVideoUrl}
                   controls
                   autoPlay
