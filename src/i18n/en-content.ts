@@ -1,23 +1,26 @@
 /**
  * Textos em inglês dos serviços, projetos e dúvidas. As chaves são os mesmos ids de src/routes/index.tsx.
- * Ummense e Organizze são projetos por conta própria: nunca descrever como clientes.
+ * Superlight, OpenBot, Nomad, GMGN, Ummense e Organizze são projetos por conta própria: nunca descrever como clientes.
  */
+const ADS_3D_TEXT =
+  "Your product as the star of a short 3D film. Camera moves, lighting and animation turn features into scenes people understand at a glance.";
 const SAAS_TEXT =
   "Clear, modern videos that show what your app or SaaS does. I animate your real screens, add smooth transitions and highlight the features that matter. Made for launches, onboarding and sales pages.";
 const SOCIAL_TEXT =
   "Talking-head and short-form editing for Instagram Reels, YouTube Shorts and TikTok. Tight cuts, animated captions, visual effects and a pace that keeps people watching.";
 const MOTION_TEXT =
-  "Custom animation for brands and products, including 3D commercials. Graphic elements, animated type, transitions and visual effects that give your video its own look.";
+  "Custom animation for brands and products. Graphic elements, animated type, transitions and visual effects that give your video its own look.";
 const YOUTUBE_TEXT =
-  "Editing for longer videos. Visual storytelling, sound design, animation and effects that make the content easier to follow and better to watch.";
+  "VSLs (video sales letters) and longer YouTube videos. Visual storytelling, sound design, animation and effects that make the message easier to follow.";
 const SCALE_TEXT =
   "Simpler, straight-to-the-point edits for brands and creators who post a lot. A fast Premiere Pro workflow, clean cuts, animated captions and one consistent look, so you keep your posting schedule.";
 
 export const SERVICES_EN = [
+  { title: "3D Commercials for Products & Apps", text: ADS_3D_TEXT },
   { title: "Animated SaaS & App Demos", text: SAAS_TEXT },
   { title: "Talking-Head & Social Media Editing", text: SOCIAL_TEXT },
-  { title: "Motion Design & 3D Commercials", text: MOTION_TEXT },
-  { title: "YouTube & Podcast Editing", text: YOUTUBE_TEXT },
+  { title: "VSLs & YouTube Videos", text: YOUTUBE_TEXT },
+  { title: "Motion Design & Animated Graphics", text: MOTION_TEXT },
   { title: "High-Volume Content Editing", text: SCALE_TEXT },
 ];
 
@@ -25,32 +28,38 @@ export const PROJECTS_EN: Record<
   string,
   { kind: string; name: string; description: string; metric: string }
 > = {
+  "comerciais-3d": {
+    kind: "Service 01: 3D Commercials",
+    name: "3D Commercials for Products & Apps",
+    description: `${ADS_3D_TEXT} All four films below are self-initiated projects.`,
+    metric: "4 self-initiated projects",
+  },
   "demo-apps-saas": {
-    kind: "Service 01: Apps & SaaS",
+    kind: "Service 02: Apps & SaaS",
     name: "Animated SaaS & App Demos",
     description: SAAS_TEXT,
     metric: "6 app and SaaS examples",
   },
   "edicao-redes-sociais": {
-    kind: "Service 02: Social Media",
+    kind: "Service 03: Talking Head & Social",
     name: "Talking-Head & Social Media Editing",
     description: SOCIAL_TEXT,
     metric: "6 vertical 9:16 examples",
   },
-  "motion-design-profissional": {
-    kind: "Service 03: Motion Design",
-    name: "Motion Design & 3D Commercials",
-    description: MOTION_TEXT,
-    metric: "Motion design",
-  },
-  "edicao-youtube-podcasts": {
-    kind: "Service 04: YouTube & Podcasts",
-    name: "YouTube & Podcast Editing",
+  "vsls-youtube": {
+    kind: "Service 04: VSLs & YouTube",
+    name: "VSLs & YouTube Videos",
     description: YOUTUBE_TEXT,
     metric: "3 widescreen 16:9 examples",
   },
+  "motion-design-profissional": {
+    kind: "Service 05: Motion Design",
+    name: "Motion Design & Animated Graphics",
+    description: MOTION_TEXT,
+    metric: "Motion design",
+  },
   "edicao-conteudo-escala": {
-    kind: "Service 05: High-Volume Content",
+    kind: "Service 06: High-Volume Content",
     name: "High-Volume Content Editing",
     description: SCALE_TEXT,
     metric: "2 high-volume examples",
@@ -61,6 +70,38 @@ export const VARIANTS_EN: Record<
   string,
   { shortLabel: string; title: string; subtitle: string; description: string; metric: string }
 > = {
+  "superlight-3d": {
+    shortLabel: "Superlight",
+    title: "Logitech PRO X SUPERLIGHT: 3D Commercial",
+    subtitle: "Self-initiated, 34 seconds",
+    description:
+      "Self-initiated 3D commercial for the Logitech PRO X SUPERLIGHT mouse. The mouse opens up in mid-air, piece by piece, to show what is inside.",
+    metric: "Self-initiated, 16:9",
+  },
+  "openbot-3d": {
+    shortLabel: "OpenBot",
+    title: "OpenBot: 3D Commercial",
+    subtitle: "Self-initiated, 45 seconds",
+    description:
+      "Self-initiated vertical 3D commercial for OpenBot. Colorful characters introduce the idea of having your own team of AI agents.",
+    metric: "Self-initiated, 9:16",
+  },
+  "nomad-3d": {
+    shortLabel: "Nomad",
+    title: "Nomad: 3D Commercial",
+    subtitle: "Self-initiated, 42 seconds",
+    description:
+      "Self-initiated 3D commercial for the Nomad card. The cards spin, stack up and become the base for a miniature trip around the world.",
+    metric: "Self-initiated, 16:9",
+  },
+  "gmgn-3d": {
+    shortLabel: "GMGN",
+    title: "GMGN: 3D Commercial",
+    subtitle: "Self-initiated, 38 seconds",
+    description:
+      "Self-initiated vertical 3D commercial for the GMGN platform, with a blocky character, coins and animated screens. Illustrative simulation, not financial advice.",
+    metric: "Self-initiated, 9:16",
+  },
   ummense: {
     shortLabel: "Ummense",
     title: "Ummense: Project Management UI Motion",
@@ -200,9 +241,9 @@ export const VARIANTS_EN: Record<
 };
 
 export const SHOWCASE_TAGS_EN: Record<string, string> = {
-  "02 • Redes Sociais": "02 • Social Media",
-  "05 • Conteúdo em Escala": "05 • High-Volume Content",
-  "05 • Edições básicas para redes": "05 • Simple Social Edits",
+  "01 • Comerciais 3D": "01 • 3D Commercials",
+  "03 • Redes Sociais": "03 • Social Media",
+  "06 • Conteúdo em Escala": "06 • High-Volume Content",
 };
 
 export const FAQS_EN = [

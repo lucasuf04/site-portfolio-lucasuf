@@ -3,7 +3,14 @@ import { describe, expect, it } from "vitest";
 import { UI } from "@/i18n/ui";
 import * as en from "@/i18n/en-content";
 import { pickLang } from "@/i18n/lang";
-import { ESCALA_EXAMPLES, SAAS_EXAMPLES, SOCIAL_EXAMPLES, YOUTUBE_EXAMPLES } from "@/routes/index";
+import {
+  ADS_3D_EXAMPLES,
+  ESCALA_EXAMPLES,
+  PORTFOLIO_CONFIG,
+  SAAS_EXAMPLES,
+  SOCIAL_EXAMPLES,
+  YOUTUBE_EXAMPLES,
+} from "@/routes/index";
 
 describe("pickLang", () => {
   it.each([
@@ -22,14 +29,45 @@ describe("pickLang", () => {
 
 describe("English copy", () => {
   it("covers every video", () => {
-    const ids = [...SAAS_EXAMPLES, ...SOCIAL_EXAMPLES, ...YOUTUBE_EXAMPLES, ...ESCALA_EXAMPLES].map(
-      (v) => v.id,
-    );
+    const ids = [
+      ...ADS_3D_EXAMPLES,
+      ...SAAS_EXAMPLES,
+      ...SOCIAL_EXAMPLES,
+      ...YOUTUBE_EXAMPLES,
+      ...ESCALA_EXAMPLES,
+    ].map((v) => v.id);
     expect(Object.keys(en.VARIANTS_EN).sort()).toEqual(ids.sort());
   });
 
   it("has no dashes as punctuation and no email", () => {
     const text = JSON.stringify([en, UI.en]);
     expect(text).not.toMatch(/[—–]|@gmail/);
+  });
+});
+
+describe("Own projects", () => {
+  const own = [...ADS_3D_EXAMPLES, ...SAAS_EXAMPLES.slice(0, 2)];
+
+  it.each(own.map((v) => [v.id, v] as const))("%s is labelled in both languages", (id, v) => {
+    expect(v.description).toMatch(/^Projeto próprio/);
+    expect(en.VARIANTS_EN[id]?.description).toMatch(/^Self-initiated/);
+  });
+
+  it("GMGN carries the financial notice", () => {
+    const pt = ADS_3D_EXAMPLES.find((v) => v.id === "gmgn-3d")?.description;
+    expect(pt).toContain("Simulação ilustrativa, não é recomendação de investimento");
+    expect(en.VARIANTS_EN["gmgn-3d"]?.description).toContain(
+      "Illustrative simulation, not financial advice",
+    );
+  });
+});
+
+describe("Services", () => {
+  it("has 6 services, 6 projects and no email", () => {
+    expect(en.SERVICES_EN).toHaveLength(6);
+    expect(Object.values(en.PROJECTS_EN).map((p) => p.name)).toEqual(
+      en.SERVICES_EN.map((s) => s.title),
+    );
+    expect(JSON.stringify([UI, PORTFOLIO_CONFIG])).not.toContain("@gmail");
   });
 });

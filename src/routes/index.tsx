@@ -5,7 +5,6 @@ import { useGSAP } from "@gsap/react";
 import {
   Play,
   X,
-  Mail,
   Instagram,
   MessageCircle,
   Sparkles,
@@ -58,6 +57,15 @@ import googledriveThumbH from "@/assets/googledrive-thumb-h.jpg";
 import googledriveThumbV from "@/assets/googledrive-thumb-v.jpg";
 import organizzeThumbH from "@/assets/organizze-thumb-h.jpg";
 import ummenseThumbV from "@/assets/ummense-thumb-v.jpg";
+import ummenseThumbVEn from "@/assets/ummense-thumb-v-en.jpg";
+import adsSuperlightThumb from "@/assets/3d-superlight-thumb.jpg";
+import adsSuperlightThumbEn from "@/assets/3d-superlight-thumb-en.jpg";
+import adsOpenbotThumb from "@/assets/3d-openbot-thumb.jpg";
+import adsOpenbotThumbEn from "@/assets/3d-openbot-thumb-en.jpg";
+import adsNomadThumb from "@/assets/3d-nomad-thumb.jpg";
+import adsNomadThumbEn from "@/assets/3d-nomad-thumb-en.jpg";
+import adsGmgnThumb from "@/assets/3d-gmgn-thumb.jpg";
+import adsGmgnThumbEn from "@/assets/3d-gmgn-thumb-en.jpg";
 import socialDraJuliana from "@/assets/social-dra-juliana.jpg";
 import socialBuffetMunger from "@/assets/social-buffet-munger.jpg";
 import socialChris74 from "@/assets/social-chris-74.jpg";
@@ -113,7 +121,6 @@ export const PORTFOLIO_CONFIG = {
   role: "Editor de Vídeo & Motion Designer",
   whatsappNumber: "5549999725340",
   whatsappDisplay: "+55 (49) 9 9972-5340",
-  email: "lucasunser0103@gmail.com",
   instagramHandle: "@lucasuf_editor",
   instagramUrl: "https://instagram.com/lucasuf_editor",
 };
@@ -124,20 +131,24 @@ const TOOLS = ["Premiere Pro", "After Effects", "Remotion"];
 
 const SERVICES = [
   {
+    title: "Comerciais 3D para Produtos e Apps",
+    text: "Seu produto como protagonista de um filme 3D curto. Câmera, luz e animação transformam cada recurso numa cena fácil de entender.",
+  },
+  {
     title: "Demonstração de Apps & Plataformas SaaS",
     text: "Vídeos modernos focados em demonstrar produtos digitais, aplicativos e plataformas SaaS com máxima clareza. Motion graphics de interface (UI/UX), animação de telas, transições fluidas e destaques visuais de funcionalidades voltados para onboarding e conversão.",
   },
   {
-    title: "Edição de Vídeos para Redes Sociais",
-    text: "Edição dinâmica e estratégica para Instagram Reels, YouTube Shorts, TikTok e outras plataformas. Cortes precisos, legendas animadas, efeitos visuais e ritmo pensado para manter a audiência engajada.",
+    title: "Edição de Talking Head e Redes Sociais",
+    text: "Edição de talking head (vídeos com a pessoa falando para a câmera) e conteúdo curto para Instagram Reels, YouTube Shorts e TikTok. Cortes precisos, legendas animadas, efeitos visuais e ritmo pensado para manter a audiência engajada.",
+  },
+  {
+    title: "VSLs e Vídeos para YouTube",
+    text: "VSLs (vídeos de vendas) e vídeos mais longos para YouTube. Narrativa visual, sound design, animações e efeitos que deixam a mensagem clara e seguram a atenção.",
   },
   {
     title: "Motion Design Profissional",
     text: "Criação de animações modernas e profissionais, com elementos gráficos, transições, tipografia animada e efeitos visuais que dão mais personalidade e impacto aos vídeos.",
-  },
-  {
-    title: "Edição para YouTube & Podcasts",
-    text: "Produção e edição de vídeos de formato mais longo, com narrativa visual, efeitos, sound design, animações e recursos que tornam o conteúdo mais envolvente e profissional.",
   },
   {
     title: "Edição de Conteúdo em Escala",
@@ -159,30 +170,81 @@ export interface VideoVariant {
   metric: string;
 }
 
+export const ADS_3D_EXAMPLES: VideoVariant[] = [
+  {
+    id: "superlight-3d",
+    shortLabel: "Superlight",
+    title: "Logitech PRO X SUPERLIGHT: comercial 3D",
+    subtitle: "Projeto próprio, 34 segundos",
+    description:
+      "Projeto próprio: comercial 3D do mouse Logitech PRO X SUPERLIGHT. O mouse se abre no ar, peça por peça, para mostrar o que tem dentro.",
+    horizontalVideo: "/videos/3d-superlight.mp4",
+    horizontalThumb: adsSuperlightThumb,
+    tools: [],
+    metric: "Projeto próprio em 16:9",
+  },
+  {
+    id: "openbot-3d",
+    shortLabel: "OpenBot",
+    title: "OpenBot: comercial 3D",
+    subtitle: "Projeto próprio, 45 segundos",
+    description:
+      "Projeto próprio: comercial 3D vertical do OpenBot. Personagens coloridos apresentam a ideia de ter um time de agentes de IA.",
+    verticalVideo: "/videos/3d-openbot.mp4",
+    verticalThumb: adsOpenbotThumb,
+    tools: [],
+    metric: "Projeto próprio em 9:16",
+  },
+  {
+    id: "nomad-3d",
+    shortLabel: "Nomad",
+    title: "Nomad: comercial 3D",
+    subtitle: "Projeto próprio, 42 segundos",
+    description:
+      "Projeto próprio: comercial 3D do cartão Nomad. Os cartões giram, se empilham e viram base para uma viagem em miniatura pelo mundo.",
+    horizontalVideo: "/videos/3d-nomad.mp4",
+    horizontalThumb: adsNomadThumb,
+    tools: [],
+    metric: "Projeto próprio em 16:9",
+  },
+  {
+    id: "gmgn-3d",
+    shortLabel: "GMGN",
+    title: "GMGN: comercial 3D",
+    subtitle: "Projeto próprio, 38 segundos",
+    description:
+      "Projeto próprio: comercial 3D vertical da plataforma GMGN, com personagem em blocos, moedas e telas animadas. Simulação ilustrativa, não é recomendação de investimento.",
+    verticalVideo: "/videos/3d-gmgn.mp4",
+    verticalThumb: adsGmgnThumb,
+    tools: [],
+    metric: "Projeto próprio em 9:16",
+  },
+];
+
 export const SAAS_EXAMPLES: VideoVariant[] = [
   {
     id: "ummense",
     shortLabel: "Ummense",
     title: "Ummense — Gestão de Projetos & UI Motion",
-    subtitle: "SaaS Commercial 9:16",
+    subtitle: "Projeto próprio, 9:16",
     description:
-      "Comercial vertical para a Ummense, sistema de gestão de projetos. Painel, prazos e automações explicados em 30 segundos com telas em perspectiva 3D, tipografia animada e transições rápidas, pensado para Reels e anúncios.",
+      "Projeto próprio: comercial vertical sobre a Ummense, sistema de gestão de projetos. Painel, prazos e automações explicados em 30 segundos com telas em perspectiva 3D, tipografia animada e transições rápidas, pensado para Reels e anúncios.",
     verticalVideo: "/videos/ummense-vertical.mp4",
     verticalThumb: ummenseThumbV,
     tools: ["After Effects", "Premiere Pro"],
-    metric: "Comercial SaaS em 9:16",
+    metric: "Projeto próprio em 9:16",
   },
   {
     id: "organizze",
     shortLabel: "Organizze",
     title: "Organizze — Gestão Financeira & UI Motion",
-    subtitle: "Fintech & SaaS Walkthrough",
+    subtitle: "Projeto próprio, 16:9",
     description:
-      "Demonstração comercial em 16:9 apresentando a plataforma Organizze. Animação de telas do painel financeiro em perspectiva 3D, conexão bancária, gráficos dinâmicos, tipografia sincronizada e sound design fluido.",
+      "Projeto próprio: demonstração em 16:9 da plataforma Organizze. Animação de telas do painel financeiro em perspectiva 3D, conexão bancária, gráficos dinâmicos, tipografia sincronizada e sound design fluido.",
     horizontalVideo: "/videos/organizze-horizontal.mp4",
     horizontalThumb: organizzeThumbH,
     tools: ["After Effects", "Premiere Pro"],
-    metric: "UI Motion 3D & Storytelling",
+    metric: "Projeto próprio em 16:9",
   },
   {
     id: "mercadopago",
@@ -387,7 +449,7 @@ export interface ProjectItem {
   id: string;
   kind: string;
   name: string;
-  category: "all" | "saas" | "social" | "motion" | "youtube" | "escala";
+  category: "all" | "3d" | "saas" | "social" | "youtube" | "motion" | "escala";
   aspect: "horizontal" | "vertical";
   description: string;
   tools: string[];
@@ -403,8 +465,22 @@ export interface ProjectItem {
 
 const PROJECTS: ProjectItem[] = [
   {
+    id: "comerciais-3d",
+    kind: "Serviço 01: Comerciais 3D",
+    name: "Comerciais 3D para Produtos e Apps",
+    category: "3d",
+    aspect: "horizontal",
+    description:
+      "Seu produto como protagonista de um filme 3D curto. Câmera, luz e animação transformam cada recurso numa cena fácil de entender. Os quatro filmes abaixo são projetos próprios.",
+    tools: [],
+    metric: "4 projetos próprios",
+    images: [adsSuperlightThumb],
+    videoUrl: "/videos/3d-superlight.mp4",
+    carouselItems: ADS_3D_EXAMPLES,
+  },
+  {
     id: "demo-apps-saas",
-    kind: "Serviço 01 — Apps & SaaS",
+    kind: "Serviço 02: Apps & SaaS",
     name: "Demonstração de Apps & Plataformas SaaS",
     category: "saas",
     aspect: "horizontal",
@@ -418,12 +494,12 @@ const PROJECTS: ProjectItem[] = [
   },
   {
     id: "edicao-redes-sociais",
-    kind: "Serviço 02 — Redes Sociais",
-    name: "Edição de Vídeos para Redes Sociais",
+    kind: "Serviço 03: Talking Head e Redes Sociais",
+    name: "Edição de Talking Head e Redes Sociais",
     category: "social",
     aspect: "vertical",
     description:
-      "Edição dinâmica e estratégica para Instagram Reels, YouTube Shorts, TikTok e outras plataformas. Cortes precisos, legendas animadas, efeitos visuais e ritmo pensado para manter a audiência engajada.",
+      "Edição de talking head (vídeos com a pessoa falando para a câmera) e conteúdo curto para Instagram Reels, YouTube Shorts e TikTok. Cortes precisos, legendas animadas, efeitos visuais e ritmo pensado para manter a audiência engajada.",
     tools: ["Premiere Pro", "After Effects"],
     metric: "6 Exemplos em 9:16 Vertical",
     images: [socialBuffetMunger],
@@ -431,8 +507,22 @@ const PROJECTS: ProjectItem[] = [
     carouselItems: SOCIAL_EXAMPLES,
   },
   {
+    id: "vsls-youtube",
+    kind: "Serviço 04: VSLs e YouTube",
+    name: "VSLs e Vídeos para YouTube",
+    category: "youtube",
+    aspect: "horizontal",
+    description:
+      "VSLs (vídeos de vendas) e vídeos mais longos para YouTube. Narrativa visual, sound design, animações e efeitos que deixam a mensagem clara e seguram a atenção.",
+    tools: ["Premiere Pro", "After Effects"],
+    metric: "3 Exemplos em 16:9 Widescreen",
+    images: [ytMiniVslShadow],
+    videoUrl: "/videos/yt-mini-vsl-shadow.mp4",
+    carouselItems: YOUTUBE_EXAMPLES,
+  },
+  {
     id: "motion-design-profissional",
-    kind: "Serviço 03 — Motion Design",
+    kind: "Serviço 05: Motion Design",
     name: "Motion Design Profissional",
     category: "motion",
     aspect: "vertical",
@@ -444,22 +534,8 @@ const PROJECTS: ProjectItem[] = [
     videoUrl: "/videos/motion-demonstracao-01.mp4",
   },
   {
-    id: "edicao-youtube-podcasts",
-    kind: "Serviço 04 — YouTube & Podcasts",
-    name: "Edição para YouTube & Podcasts",
-    category: "youtube",
-    aspect: "horizontal",
-    description:
-      "Produção e edição de vídeos de formato mais longo, com narrativa visual, efeitos, sound design, animações e recursos que tornam o conteúdo mais envolvente e profissional.",
-    tools: ["Premiere Pro", "After Effects"],
-    metric: "3 Exemplos em 16:9 Widescreen",
-    images: [ytMiniVslShadow],
-    videoUrl: "/videos/yt-mini-vsl-shadow.mp4",
-    carouselItems: YOUTUBE_EXAMPLES,
-  },
-  {
     id: "edicao-conteudo-escala",
-    kind: "Serviço 05 — Conteúdo em Escala",
+    kind: "Serviço 06: Conteúdo em Escala",
     name: "Edição de Conteúdo em Escala",
     category: "escala",
     aspect: "vertical",
@@ -473,12 +549,25 @@ const PROJECTS: ProjectItem[] = [
   },
 ];
 
+/** Capas sem texto em português, usadas só na versão em inglês. */
+const THUMBS_EN: Record<string, Pick<VideoVariant, "horizontalThumb" | "verticalThumb">> = {
+  "superlight-3d": { horizontalThumb: adsSuperlightThumbEn },
+  "openbot-3d": { verticalThumb: adsOpenbotThumbEn },
+  "nomad-3d": { horizontalThumb: adsNomadThumbEn },
+  "gmgn-3d": { verticalThumb: adsGmgnThumbEn },
+  ummense: { verticalThumb: ummenseThumbVEn },
+};
+
 const PROJECTS_BY_LANG: Record<Lang, ProjectItem[]> = {
   pt: PROJECTS,
   en: PROJECTS.map((p) => ({
     ...p,
     ...PROJECTS_EN[p.id],
-    carouselItems: p.carouselItems?.map((v) => ({ ...v, ...VARIANTS_EN[v.id] })),
+    carouselItems: p.carouselItems?.map((v) => ({
+      ...v,
+      ...VARIANTS_EN[v.id],
+      ...THUMBS_EN[v.id],
+    })),
   })),
 };
 
@@ -530,29 +619,33 @@ interface ShowcaseRef {
 
 const SHOWCASE_ROWS: ShowcaseRef[][] = [
   [
-    { projectId: "demo-apps-saas", variantId: "mercadopago", aspect: "horizontal", tag: "01 • Apps & SaaS" },
-    { projectId: "motion-design-profissional", imageSrc: motionDemoClouds, tag: "03 • Motion Design" },
-    { projectId: "edicao-youtube-podcasts", variantId: "mini-vsl-shadow", aspect: "horizontal", tag: "04 • YouTube & Podcasts" },
-    { projectId: "edicao-redes-sociais", variantId: "criativo-itte", aspect: "vertical", tag: "02 • Redes Sociais" },
-    { projectId: "demo-apps-saas", variantId: "discord", aspect: "horizontal", tag: "01 • Apps & SaaS" },
-    { projectId: "motion-design-profissional", imageSrc: motionDemoCrt, tag: "03 • Motion Design" },
-    { projectId: "edicao-redes-sociais", variantId: "dra-juliana", aspect: "vertical", tag: "02 • Redes Sociais" },
-    { projectId: "edicao-redes-sociais", variantId: "buffet-munger", aspect: "vertical", tag: "02 • Redes Sociais" },
-    { projectId: "edicao-redes-sociais", variantId: "chris-74", aspect: "vertical", tag: "02 • Redes Sociais" },
-    { projectId: "edicao-conteudo-escala", variantId: "agencia-01", aspect: "vertical", tag: "05 • Conteúdo em Escala" },
+    { projectId: "comerciais-3d", variantId: "superlight-3d", aspect: "horizontal", tag: "01 • Comerciais 3D" },
+    { projectId: "comerciais-3d", variantId: "openbot-3d", aspect: "vertical", tag: "01 • Comerciais 3D" },
+    { projectId: "demo-apps-saas", variantId: "mercadopago", aspect: "horizontal", tag: "02 • Apps & SaaS" },
+    { projectId: "motion-design-profissional", imageSrc: motionDemoClouds, tag: "05 • Motion Design" },
+    { projectId: "vsls-youtube", variantId: "mini-vsl-shadow", aspect: "horizontal", tag: "04 • VSLs & YouTube" },
+    { projectId: "edicao-redes-sociais", variantId: "criativo-itte", aspect: "vertical", tag: "03 • Redes Sociais" },
+    { projectId: "demo-apps-saas", variantId: "discord", aspect: "horizontal", tag: "02 • Apps & SaaS" },
+    { projectId: "motion-design-profissional", imageSrc: motionDemoCrt, tag: "05 • Motion Design" },
+    { projectId: "edicao-redes-sociais", variantId: "dra-juliana", aspect: "vertical", tag: "03 • Redes Sociais" },
+    { projectId: "edicao-redes-sociais", variantId: "buffet-munger", aspect: "vertical", tag: "03 • Redes Sociais" },
+    { projectId: "edicao-redes-sociais", variantId: "chris-74", aspect: "vertical", tag: "03 • Redes Sociais" },
+    { projectId: "edicao-conteudo-escala", variantId: "agencia-01", aspect: "vertical", tag: "06 • Conteúdo em Escala" },
   ],
   [
-    { projectId: "demo-apps-saas", variantId: "googledrive", aspect: "horizontal", tag: "01 • Apps & SaaS" },
-    { projectId: "motion-design-profissional", imageSrc: motionDemoUi, tag: "03 • Motion Design" },
-    { projectId: "demo-apps-saas", variantId: "xp", aspect: "horizontal", tag: "01 • Apps & SaaS" },
-    { projectId: "edicao-redes-sociais", variantId: "ravensbury", aspect: "vertical", tag: "02 • Redes Sociais" },
-    { projectId: "demo-apps-saas", variantId: "organizze", aspect: "horizontal", tag: "01 • Apps & SaaS" },
-    { projectId: "demo-apps-saas", variantId: "ummense", aspect: "vertical", tag: "01 • Apps & SaaS" },
-    { projectId: "edicao-youtube-podcasts", variantId: "vsl-itte", aspect: "horizontal", tag: "04 • YouTube & Podcasts" },
-    { projectId: "motion-design-profissional", imageSrc: motionDemoShadow, tag: "03 • Motion Design" },
-    { projectId: "edicao-youtube-podcasts", variantId: "kaizen-vsl", aspect: "horizontal", tag: "04 • YouTube & Podcasts" },
-    { projectId: "edicao-redes-sociais", variantId: "cardas-01", aspect: "vertical", tag: "02 • Redes Sociais" },
-    { projectId: "edicao-conteudo-escala", variantId: "chris-escala", aspect: "vertical", tag: "05 • Edições básicas para redes" },
+    { projectId: "comerciais-3d", variantId: "nomad-3d", aspect: "horizontal", tag: "01 • Comerciais 3D" },
+    { projectId: "comerciais-3d", variantId: "gmgn-3d", aspect: "vertical", tag: "01 • Comerciais 3D" },
+    { projectId: "demo-apps-saas", variantId: "googledrive", aspect: "horizontal", tag: "02 • Apps & SaaS" },
+    { projectId: "motion-design-profissional", imageSrc: motionDemoUi, tag: "05 • Motion Design" },
+    { projectId: "demo-apps-saas", variantId: "xp", aspect: "horizontal", tag: "02 • Apps & SaaS" },
+    { projectId: "edicao-redes-sociais", variantId: "ravensbury", aspect: "vertical", tag: "03 • Redes Sociais" },
+    { projectId: "demo-apps-saas", variantId: "organizze", aspect: "horizontal", tag: "02 • Apps & SaaS" },
+    { projectId: "demo-apps-saas", variantId: "ummense", aspect: "vertical", tag: "02 • Apps & SaaS" },
+    { projectId: "vsls-youtube", variantId: "vsl-itte", aspect: "horizontal", tag: "04 • VSLs & YouTube" },
+    { projectId: "motion-design-profissional", imageSrc: motionDemoShadow, tag: "05 • Motion Design" },
+    { projectId: "vsls-youtube", variantId: "kaizen-vsl", aspect: "horizontal", tag: "04 • VSLs & YouTube" },
+    { projectId: "edicao-redes-sociais", variantId: "cardas-01", aspect: "vertical", tag: "03 • Redes Sociais" },
+    { projectId: "edicao-conteudo-escala", variantId: "chris-escala", aspect: "vertical", tag: "06 • Conteúdo em Escala" },
   ],
 ];
 
@@ -1014,9 +1107,11 @@ function ProjectCard({
             <p className="mt-2 max-w-2xl text-sm text-muted-foreground leading-relaxed">
               {project.description}
             </p>
-            <p className="mt-3 text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground/60">
-              {project.tools.join(" • ")}
-            </p>
+            {project.tools.length > 0 && (
+              <p className="mt-3 text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground/60">
+                {project.tools.join(" • ")}
+              </p>
+            )}
           </div>
         </div>
 
@@ -1112,7 +1207,7 @@ function Projects({ onSelectProject }: { onSelectProject: (proj: ProjectItem) =>
   const t = UI[lang];
   const projects = PROJECTS_BY_LANG[lang];
 
-  const categories = (["all", "saas", "social", "motion", "youtube", "escala"] as const).map(
+  const categories = (["all", "3d", "saas", "social", "youtube", "motion", "escala"] as const).map(
     (id) => ({ id, label: t.categories[id] }),
   );
 
@@ -1218,8 +1313,7 @@ function FAQ() {
 }
 
 function Contact() {
-  const lang = useLang();
-  const t = UI[lang];
+  const t = useT();
 
   return (
     <footer id="contact" className="flex flex-col items-center px-6 pb-16 pt-16 text-center">
@@ -1258,17 +1352,6 @@ function Contact() {
         >
           <Instagram className="h-5 w-5" />
         </a>
-        {/* O e-mail não aparece na versão em inglês (pedido do Lucas). */}
-        {lang === "pt" && (
-          <a
-            href={`mailto:${PORTFOLIO_CONFIG.email}`}
-            aria-label={`Enviar email para ${PORTFOLIO_CONFIG.email}`}
-            title={PORTFOLIO_CONFIG.email}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-outline/30 text-muted-foreground transition-all hover:scale-110 hover:border-foreground hover:text-foreground"
-          >
-            <Mail className="h-5 w-5" />
-          </a>
-        )}
       </div>
 
       <div className="mt-16 flex flex-col items-center gap-2 border-t border-outline/10 pt-8 text-xs uppercase tracking-widest text-muted-foreground">
