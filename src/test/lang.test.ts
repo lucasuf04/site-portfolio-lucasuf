@@ -71,8 +71,8 @@ describe("3D commercials", () => {
 
   it("uses the video of each language", () => {
     const names = ["superlight", "openbot", "nomad", "gmgn"];
-    expect(videos("pt")).toEqual(names.map((n) => `/videos/3d-${n}.mp4`));
-    expect(videos("en")).toEqual(names.map((n) => `/videos/3d-${n}-en.mp4`));
+    expect(videos("pt")).toEqual(names.map((n) => `/videos/3d-${n}.mp4?v=2`));
+    expect(videos("en")).toEqual(names.map((n) => `/videos/3d-${n}-en.mp4?v=2`));
   });
 });
 

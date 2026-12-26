@@ -178,7 +178,7 @@ export const ADS_3D_EXAMPLES: VideoVariant[] = [
     subtitle: "Projeto próprio, 34 segundos",
     description:
       "Projeto próprio: comercial 3D do mouse Logitech PRO X SUPERLIGHT. O mouse se abre no ar, peça por peça, para mostrar o que tem dentro.",
-    horizontalVideo: "/videos/3d-superlight.mp4",
+    horizontalVideo: "/videos/3d-superlight.mp4?v=2",
     horizontalThumb: adsSuperlightThumb,
     tools: [],
     metric: "Projeto próprio em 16:9",
@@ -190,7 +190,7 @@ export const ADS_3D_EXAMPLES: VideoVariant[] = [
     subtitle: "Projeto próprio, 45 segundos",
     description:
       "Projeto próprio: comercial 3D vertical do OpenBot. Personagens coloridos apresentam a ideia de ter um time de agentes de IA.",
-    verticalVideo: "/videos/3d-openbot.mp4",
+    verticalVideo: "/videos/3d-openbot.mp4?v=2",
     verticalThumb: adsOpenbotThumb,
     tools: [],
     metric: "Projeto próprio em 9:16",
@@ -202,7 +202,7 @@ export const ADS_3D_EXAMPLES: VideoVariant[] = [
     subtitle: "Projeto próprio, 42 segundos",
     description:
       "Projeto próprio: comercial 3D do cartão Nomad. Os cartões giram, se empilham e viram base para uma viagem em miniatura pelo mundo.",
-    horizontalVideo: "/videos/3d-nomad.mp4",
+    horizontalVideo: "/videos/3d-nomad.mp4?v=2",
     horizontalThumb: adsNomadThumb,
     tools: [],
     metric: "Projeto próprio em 16:9",
@@ -214,7 +214,7 @@ export const ADS_3D_EXAMPLES: VideoVariant[] = [
     subtitle: "Projeto próprio, 38 segundos",
     description:
       "Projeto próprio: comercial 3D vertical da plataforma GMGN, com personagem em blocos, moedas e telas animadas. Simulação ilustrativa, não é recomendação de investimento.",
-    verticalVideo: "/videos/3d-gmgn.mp4",
+    verticalVideo: "/videos/3d-gmgn.mp4?v=2",
     verticalThumb: adsGmgnThumb,
     tools: [],
     metric: "Projeto próprio em 9:16",
@@ -475,7 +475,7 @@ const PROJECTS: ProjectItem[] = [
     tools: [],
     metric: "4 projetos próprios",
     images: [adsSuperlightThumb],
-    videoUrl: "/videos/3d-superlight.mp4",
+    videoUrl: "/videos/3d-superlight.mp4?v=2",
     carouselItems: ADS_3D_EXAMPLES,
   },
   {
@@ -555,12 +555,12 @@ const MEDIA_EN: Record<
   Pick<VideoVariant, "horizontalVideo" | "verticalVideo" | "horizontalThumb" | "verticalThumb">
 > = {
   "superlight-3d": {
-    horizontalVideo: "/videos/3d-superlight-en.mp4",
+    horizontalVideo: "/videos/3d-superlight-en.mp4?v=2",
     horizontalThumb: adsSuperlightThumbEn,
   },
-  "openbot-3d": { verticalVideo: "/videos/3d-openbot-en.mp4", verticalThumb: adsOpenbotThumbEn },
-  "nomad-3d": { horizontalVideo: "/videos/3d-nomad-en.mp4", horizontalThumb: adsNomadThumbEn },
-  "gmgn-3d": { verticalVideo: "/videos/3d-gmgn-en.mp4", verticalThumb: adsGmgnThumbEn },
+  "openbot-3d": { verticalVideo: "/videos/3d-openbot-en.mp4?v=2", verticalThumb: adsOpenbotThumbEn },
+  "nomad-3d": { horizontalVideo: "/videos/3d-nomad-en.mp4?v=2", horizontalThumb: adsNomadThumbEn },
+  "gmgn-3d": { verticalVideo: "/videos/3d-gmgn-en.mp4?v=2", verticalThumb: adsGmgnThumbEn },
   ummense: { verticalThumb: ummenseThumbVEn },
 };
 
